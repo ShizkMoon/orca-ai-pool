@@ -36,6 +36,14 @@ EXTRA_MODELS = (
             "thinking": {"levels": ["xhigh"]},
         },
     },
+    {
+        # 官方目录登记 1M；产品卡口径是 500K，这里覆盖成 500000。
+        # 思考强度保持官方五档（low/medium/high/xhigh/max），不挂破甲 profile。
+        "id": "claude-opus-5-5",
+        "display_name": "Claude Opus 5.5",
+        "clone_of": "claude-opus-5",
+        "overrides": {"context_length": 500000},
+    },
 )
 
 

@@ -106,6 +106,8 @@ HIDE_PLAIN_ALIASES = (
 DEVIN_MODEL_SETTINGS = [
     {"name": "devin/swe-2", "max-context-length": 262144},
     {"name": "devin/swe-2-1", "max-context-length": 262144},
+    # Opus 5.5 走 Anthropic 模型卡口径：500K 上下文，思考强度不限档，不挂破甲。
+    {"name": "devin/claude-opus-5-5", "max-context-length": 500000},
 ]
 DEVIN_MODELS = [item["name"] for item in DEVIN_MODEL_SETTINGS]
 
@@ -118,7 +120,20 @@ DEVIN_CATALOG_PATH = "/CLIProxyAPI/catalog/devin_models.json"
 # "devin/" 前缀的完整模型 ID（实测 devin/* 会全排），这里按家族前缀收敛；
 # 新家族模型上线时会漏进模型列表，届时往这个清单补一条前缀即可。
 DEVIN_EXCLUDED_MODELS = [
-    "devin/claude-*",
+    # claude 家族只开 opus 5.5，其余按 id 单列（通配会把要开的那个一起排掉）。
+    "devin/claude-fable-5-2",
+    "devin/claude-sonnet-5-5",
+    "devin/claude-opus-4-7",
+    "devin/claude-opus-4-8",
+    "devin/claude-opus-5",
+    "devin/claude-5-fable",
+    "devin/claude-fable-5-1",
+    "devin/claude-sonnet-5",
+    "devin/claude-haiku-5-5",
+    "devin/claude-opus-4-6",
+    "devin/claude-opus-4-6-1m",
+    "devin/claude-sonnet-4-6",
+    "devin/claude-sonnet-4-6-1m",
     "devin/deepseek-*",
     "devin/gemini-3-*",
     "devin/gemini-4-*",
